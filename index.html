@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <title id="site-title">Photo Map</title> -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌎</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button
+        id="btn-sidebar-toggle"
+        onclick="toggleSidebar()"
+        style="
+          background: none;
+          border: 0.5px solid #ddd;
+          color: #888;
+          padding: 6px 10px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 13px;
+        "
+      >
+        ☰
+      </button>
+      <h1 id="site-title"></h1>
+      <span id="status"></span>
+      <button
+        class="header-btn"
+        id="btn-refresh"
+        onclick="loadMarkers()"
+      ></button>
+      <button
+        class="header-btn"
+        id="btn-upload"
+        onclick="togglePanel()"
+      ></button>
+      <button
+        class="header-btn"
+        id="btn-about"
+        onclick="toggleAbout()"
+      ></button>
+    </header>
+
+    <!-- <div id="map"></div> -->
+    <div id="main-layout">
+      <div id="sidebar">
+        <div id="sidebar-search">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search places..."
+            oninput="filterSidebar(this.value)"
+          />
+        </div>
+        <div id="sidebar-tree"></div>
+      </div>
+      <div id="map"></div>
+    </div>
+
+    <div id="lightbox" onclick="closeLightbox()">
+      <div id="lightbox-inner">
+        <img id="lightbox-img" src="" alt="" />
+        <div id="lightbox-caption"></div>
+      </div>
+    </div>
+
+    <div id="about-overlay" onclick="if (event.target === this) toggleAbout();">
+      <div class="about-card">
+        <div class="about-header">
+          <div class="about-title" id="about-title"></div>
+          <button class="about-close" onclick="toggleAbout()">✕</button>
+        </div>
+        <div class="about-body">
+          <p class="about-desc" id="about-desc"></p>
+          <div class="about-tags" id="about-tags">
+            <span class="about-tag"><span id="num-photos">—</span></span>
+          </div>
+          <div class="about-section-label">HOW IT WORKS</div>
+          <div class="hiw-card" id="about-how"></div>
+          <div class="about-section-label" id="about-stack-label"></div>
+          <div class="about-stack" id="about-stack"></div>
+          <div style="margin-top: 18px">
+            <div class="about-section-label" id="about-arch-label"></div>
+            <div id="arch-svg-container"></div>
+          </div>
+        </div>
+        <div class="about-footer">
+          <a class="about-link" id="about-link" href="#"></a>
+          <span class="about-version" id="about-version"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="upload-panel">
+      <div class="panel-header">
+        <span id="upload-panel-title"></span>
+        <button class="panel-close" onclick="togglePanel()">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="field-label" id="upload-folder-label"></div>
+        <input class="field-input" id="folder-input" type="text" />
+        <div
+          id="drop-zone"
+          onclick="document.getElementById('file-input').click()"
+        >
+          <div class="dz-icon">📁</div>
+          <p id="upload-drop-title"></p>
+          <p
+            id="upload-drop-sub"
+            style="font-size: 11px; color: #bbb; margin-top: 4px"
+          ></p>
+          <p
+            id="upload-ios-hint"
+            style="font-size: 11px; color: #aaa; margin-top: 4px; display: none"
+          ></p>
+        </div>
+        <!-- <input
+          type="file"
+          id="file-input"
+          accept=".heic,.heif,image/heic,image/heif"
+          multiple
+          onchange="addFiles(this.files)"
+        /> -->
+        <input
+          type="file"
+          id="file-input"
+          accept=".heic,.HEIC"
+          multiple
+          onchange="addFiles(this.files)"
+        />
+        <div id="file-list"></div>
+        <button id="btn-start-upload" onclick="startUpload()"></button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="hull.js"></script>
+    <script src="upload.js"></script>
+    <script src="map.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="app.js"></script>
+    <script>
+      init();
+    </script>
+  </body>
+</html>

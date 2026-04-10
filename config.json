@@ -1,0 +1,122 @@
+{
+  "API_URL": "https://0hxeu6o9n8.execute-api.us-east-1.amazonaws.com/prod/locations",
+  "PRESIGN_URL": "https://0hxeu6o9n8.execute-api.us-east-1.amazonaws.com/prod/presign",
+  "MAX_DESC": 250,
+  "SITE_URL": "https://d1je6was01ovyl.cloudfront.net/",
+
+  "UI": {
+    "siteTitle": "Photo Map",
+    "statusLoading": "Loading...",
+    "statusNoData": "No data yet",
+    "statusFailed": "Failed to load",
+    "statusProcessing": "Upload complete, processing...",
+    "btnRefresh": "Refresh",
+    "btnUpload": "Upload",
+    "btnAbout": "ⓘ",
+    "uploadPanelTitle": "Upload HEIC Photos",
+    "uploadFolderLabel": "Destination folder (S3 path prefix)",
+    "uploadFolderDefault": "spots",
+    "uploadFolderPlaceholder": "e.g. spots or spots/york_blvd",
+    "uploadDropTitle": "Click or drag HEIC files here",
+    "uploadDropSub": "Multiple files supported",
+    "uploadBtnStart": "Start Upload",
+    "uploadBtnActive": "Uploading...",
+    "uploadAlertNoFile": "Please select files first",
+    "uploadAlertWrongType": "Please select .HEIC files only",
+    "uploadIosHint": "On iPhone: tap Browse → Files to upload original HEIC",
+    "fileStatusPending": "Pending",
+    "fileStatusUploading": "Uploading...",
+    "fileStatusDone": "✓ Done",
+    "fileStatusError": "✗ Failed",
+    "popupNoImage": "No image available",
+    "popupImgError": "Failed to load image",
+    "popupNotesLabel": "Notes",
+    "popupNotesPlaceholder": "Write something about this place...",
+    "popupNotesEmpty": "Click to add a note...",
+    "popupBtnEdit": "Edit",
+    "popupBtnSave": "Save",
+    "popupBtnCancel": "Cancel",
+    "popupBtnDelete": "Delete",
+    "popupSaving": "Saving...",
+    "popupSaveOk": "✓ Saved",
+    "popupSaveFail": "✗ Failed to save",
+    "popupDeleteConfirm": "Delete {key}?",
+    "popupDeleteFail": "Delete failed: ",
+    "lightboxClose": "Click to close"
+  },
+
+  "ABOUT": {
+    "title": "📍 Photo Map",
+    "description": "A personal map diary of months living in the United States. Upload a HEIC photo and it automatically appears on the map — pinned to where it was taken, with the date and a place to write notes.",
+    "tags": ["Serverless", "2025–2026"],
+    "stack": [
+      "AWS S3",
+      "AWS Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "CloudFront",
+      "OpenStreetMap"
+    ],
+    "stackLabel": "BUILT WITH",
+    "archLabel": "ARCHITECTURE",
+    "version": "v1.0",
+
+    "arch": {
+      "uploadLabel": "Upload",
+      "viewLabel": "View & edit",
+      "saveJpeg": "save JPEG",
+      "imageUrl": "imageUrl",
+      "trigger": "trigger",
+      "nodes": {
+        "client": ["iPhone/Web/CLI", ""],
+        "s3heic": ["S3 bucket", "HEIC storage"],
+        "lambda1": ["Lambda", "EXIF + convert"],
+        "dynamo1": ["DynamoDB", "GPS + metadata"],
+        "browser": ["Browser", ""],
+        "cf1": ["CloudFront", "site CDN"],
+        "apigw": ["API Gateway", "REST API"],
+        "lambda2": ["Lambda", "CRUD + presign"],
+        "dynamo2": ["DynamoDB", ""],
+        "cf2": ["CloudFront", "image CDN"],
+        "s3jpg": ["S3 bucket", "JPEG cache"]
+      }
+    },
+    "howItWorks": [
+      {
+        "icon": "📸",
+        "title": "Step 1 — Upload a photo",
+        "tag": "S3",
+        "desc": "Every iPhone photo taken with location on is stored in HEIC format, which quietly embeds GPS coordinates inside the file's metadata (called EXIF). When you upload a HEIC file — via this website, CLI, or the S3 console — it lands in a specific folder in Amazon S3, a cloud storage service."
+      },
+      {
+        "icon": "⚡️",
+        "title": "Step 2 — Automatic processing",
+        "tag": "Lambda",
+        "desc": "The moment a file arrives, S3 fires an event that wakes up a Lambda function — a small piece of code that runs in the cloud with no server to manage. It does three things: extracts the GPS coordinates and shoot date from the EXIF metadata, converts the HEIC to a JPEG (browsers can't display HEIC), and saves everything into a database."
+      },
+      {
+        "icon": "🗄️",
+        "title": "Step 3 — Stored in a database",
+        "tag": "DynamoDB",
+        "desc": "A record is saved in DynamoDB (a NoSQL database) for each photo, containing its S3 path, GPS coordinates, shoot date, image URL, and an optional description you can write later. The original HEIC stays in S3, and the converted JPEG is stored alongside it."
+      },
+      {
+        "icon": "🌐",
+        "title": "Step 4 — Served through an API",
+        "tag": "API Gateway",
+        "desc": "The frontend never touches the database directly. Instead, it calls a REST API built with API Gateway, which routes requests to another Lambda function. This function handles all the data operations: fetching all pins, updating a description, or deleting a record."
+      },
+      {
+        "icon": "🗺️",
+        "title": "Step 5 — Rendered on the map",
+        "tag": "Leaflet + OpenStreetMap",
+        "desc": "The website is a static page hosted on S3 and delivered via CloudFront (a CDN), which also provides HTTPS automatically. On load, the page fetches all records from the API and drops a pin on the map for each photo using its latitude and longitude. Click a pin to see the photo, date, coordinates, and your notes."
+      }
+    ]
+  },
+
+  "folderColors": {
+    "spots": "#1D9E75",
+    "selfie": "#378ADD"
+  }
+}
