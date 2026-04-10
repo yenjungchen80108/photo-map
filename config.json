@@ -2,7 +2,7 @@
   "API_URL": "https://0hxeu6o9n8.execute-api.us-east-1.amazonaws.com/prod/locations",
   "PRESIGN_URL": "https://0hxeu6o9n8.execute-api.us-east-1.amazonaws.com/prod/presign",
   "MAX_DESC": 250,
-  "SITE_URL": "https://d1je6was01ovyl.cloudfront.net/",
+  "SITE_URL": "https://photo-map-emily.vercel.app/",
 
   "UI": {
     "siteTitle": "Photo Map",
